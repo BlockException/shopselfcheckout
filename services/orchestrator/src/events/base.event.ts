@@ -1,4 +1,4 @@
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'node:crypto';
 
 export abstract class BaseEvent {
   public readonly eventId: string;
@@ -17,7 +17,7 @@ export abstract class BaseEvent {
     metadata: Record<string, unknown> = {},
     version = 0
   ) {
-    this.eventId = uuidv4();
+    this.eventId = randomUUID();
     this.aggregateId = aggregateId;
     this.aggregateType = aggregateType;
     this.eventType = eventType;
