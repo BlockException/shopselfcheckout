@@ -1,5 +1,5 @@
 import { AggregateRoot } from '@nestjs/cqrs';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'node:crypto';
 import {
   CheckoutInitializedEvent,
   ItemScannedEvent,
@@ -49,7 +49,7 @@ export class CheckoutAggregate extends AggregateRoot {
 
   constructor(checkoutId?: string) {
     super();
-    this.checkoutId = checkoutId || uuidv4();
+    this.checkoutId = checkoutId || randomUUID();
     this.createdAt = new Date();
     this.updatedAt = new Date();
   }

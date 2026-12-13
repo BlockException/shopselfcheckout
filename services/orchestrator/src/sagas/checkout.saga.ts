@@ -1,7 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { IEvent, ICommand, Saga, ofType } from '@nestjs/cqrs';
 import { Observable, delay, map } from 'rxjs';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'node:crypto';
 import { PaymentCompletedEvent, PaymentInitiatedEvent } from '../events/checkout-initialized.event';
 import { CancelCheckoutCommand, CompleteCheckoutCommand, CompletePaymentCommand } from '../commands/initialize-checkout.command';
 
@@ -20,7 +20,7 @@ export class CheckoutSaga {
         const randomSuccess = Math.random() > 0.1;
 
         if (randomSuccess) {
-          return new CompletePaymentCommand(event.aggregateId, `mock-${uuidv4()}`);
+          return new CompletePaymentCommand(event.aggregateId, `mock-${randomUUID()}`);
         } else {
           return new CancelCheckoutCommand(event.aggregateId, 'PAYMENT_DECLINED');
         }
